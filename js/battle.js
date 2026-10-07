@@ -1308,52 +1308,91 @@ async function finishBattle() {
 
 
   // ==========================================================
-  // CALCULATE FINAL SCORE
-  // ==========================================================
+// CALCULATE FINAL SCORE
+// ==========================================================
 
-  const scores =
-    state.rounds
-      .slice(
-        0,
-        TOTAL_ROUNDS
-      )
-      .map(
-        round =>
-          Number(
-            round?.score || 0
-          )
-      );
-
-
-  const totalScore =
-    scores.reduce(
-      (sum, score) =>
-        sum + score,
-      0
-    );
-
-
-  state.finalScore =
-    Math.round(
-      totalScore /
+const scores =
+  state.rounds
+    .slice(
+      0,
       TOTAL_ROUNDS
-    );
-
-
-  // ==========================================================
-  // TOTAL RETRIES
-  // ==========================================================
-
-  state.totalRetries =
-    state.rounds.reduce(
-      (total, round) =>
-        total +
+    )
+    .map(
+      round =>
         Number(
-          round?.retries || 0
-        ),
-      0
+          round?.score || 0
+        )
     );
 
+
+const totalScore =
+  scores.reduce(
+    (sum, score) =>
+      sum + score,
+    0
+  );
+
+
+// ==========================================================
+// TOTAL RETRIES
+// ==========================================================
+
+state.totalRetries =
+  state.rounds.reduce(
+    (total, round) =>
+      total +
+      Number(
+        round?.retries || 0
+      ),
+    0
+  );
+
+
+// ==========================================================
+// RETRY PENALTY
+// ==========================================================
+//
+// 0–3 retries  →  0 points penalty
+// 4 retries    →  5 points penalty
+// 5–6 retries  → 10 points penalty
+// 7+ retries   → 15 points penalty
+//
+
+let retryPenalty = 0;
+
+
+if (state.totalRetries >= 7) {
+
+  retryPenalty = 15;
+
+} else if (state.totalRetries >= 5) {
+
+  retryPenalty = 10;
+
+} else if (state.totalRetries > 3) {
+
+  retryPenalty = 5;
+
+}
+
+
+// ==========================================================
+// FINAL ACCURACY
+// ==========================================================
+
+const averageAccuracy =
+  totalScore /
+  TOTAL_ROUNDS;
+
+
+state.finalScore =
+  Math.max(
+    0,
+    Math.round(
+      averageAccuracy -
+      retryPenalty
+    )
+  );
 
   // ==========================================================
   // SAVE
