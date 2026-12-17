@@ -5,14 +5,13 @@ import { getDatabase, ref, set, update, onValue, get, push, serverTimestamp } fr
 import { getAuth, signInAnonymously, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCY4OzE7rn6PeI8vPCYljTHg5H9GioM3rc",
-  
+  apiKey: "AIzaSyBEZAMhmAB-JvtG3JPynW9H_n7tFsumQc8",
   authDomain: "pronunciation-battle.firebaseapp.com",
   databaseURL: "https://pronunciation-battle-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "pronunciation-battle",
   storageBucket: "pronunciation-battle.firebasestorage.app",
-  messagingSenderId: "771848285986",
-  appId: "1:771848285986:web:49653779cae491d3297f7b"
+  messagingSenderId: "459235468046",
+  appId: "1:459235468046:web:c7d1bfa3e477ecf9582d5f"
 };
 
 const app = initializeApp(firebaseConfig);
