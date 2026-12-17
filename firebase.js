@@ -7,7 +7,7 @@ import { getAuth, signInAnonymously, signInWithEmailAndPassword, onAuthStateChan
 const firebaseConfig = {
   apiKey: "AIzaSyCY4OzE7rn6PeI8vPCYljTHg5H9GioM3rc",
   authDomain: "pronunciation-battle.firebaseapp.com",
-  databaseURL: "https://polyglot-pronunciation-b-4bfa6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  databaseURL: "https://pronunciation-battle-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "pronunciation-battle",
   storageBucket: "pronunciation-battle.firebasestorage.app",
   messagingSenderId: "771848285986",
