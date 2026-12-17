@@ -16,7 +16,7 @@ import {
 } from "./utils.js";
 
 
-const HOST_UID = "DwoaP98ueUd4LkNnyF1pjp6Z40e2";
+const HOST_UID = "Fr7tKpvsAPbZnQQGRDtCLOH3zDn1";
 
 const $ = (id) => document.getElementById(id);
 
