@@ -6,6 +6,7 @@ import { getAuth, signInAnonymously, signInWithEmailAndPassword, onAuthStateChan
 
 const firebaseConfig = {
   apiKey: "AIzaSyCY4OzE7rn6PeI8vPCYljTHg5H9GioM3rc",
+  
   authDomain: "pronunciation-battle.firebaseapp.com",
   databaseURL: "https://pronunciation-battle-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "pronunciation-battle",
